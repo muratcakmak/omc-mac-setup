@@ -14,6 +14,8 @@ export interface Tool {
   /** Shell command to check if already installed (exit 0 = installed) */
   check?: string;
   level: ToolLevel;
+  /** If true, command needs user input — skip spinner so stdin works */
+  interactive?: boolean;
   /** Extra info shown in UI: license requirements, manual steps, etc. */
   notes?: string;
 }

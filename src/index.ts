@@ -9,6 +9,7 @@ import {
   note,
   cancel,
   isCancel,
+  text,
 } from "@clack/prompts";
 import pc from "picocolors";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -33,10 +34,10 @@ import { apps } from "./categories/apps.js";
 import { shellSetup, shellInitLines, rnShellLines, omzPlugins } from "./categories/shell-setup.js";
 import { safeDefaults, riskyDefaults, postDefaultsCommands, capsLockPlist } from "./categories/macos-defaults.js";
 
-// ─── All categories ──────────────────────────────────────────────
-const allCategories: Category[] = [
-  gitSetup, cliTools, devTools, aiTools, reactNative, apps, shellSetup,
-];
+// ─── All categories (built in main after prompting for git info) ──
+function buildCategories(gitEmail?: string, gitName?: string): Category[] {
+  return [gitSetup(gitEmail, gitName), cliTools, devTools, aiTools, reactNative, apps, shellSetup];
+}
 
 // ─── Presets ─────────────────────────────────────────────────────
 const presets: Preset[] = [
@@ -117,31 +118,43 @@ async function installTool(tool: Tool, dryRun: boolean): Promise<void> {
     return;
   }
 
-  const s = spinner();
-  s.start(`Installing ${tool.name}...`);
   log(`Installing ${tool.name} via ${tool.method}: ${tool.package}`);
 
   let success = false;
-  switch (tool.method) {
-    case "formula":
-      success = installFormula(tool.package);
-      break;
-    case "cask":
-      success = installCask(tool.package);
-      break;
-    case "npm":
-      success = installNpmGlobal(tool.package);
-      break;
-    case "shell":
-      success = runLive(tool.package);
-      break;
+
+  if (tool.interactive) {
+    console.log(pc.dim(`  Setting up ${tool.name}...`));
+    success = runLive(tool.package);
+    console.log(success ? `  ${pc.green("✓")} ${tool.name} installed` : `  ${pc.red("✗")} ${tool.name} failed`);
+  } else {
+    const s = spinner();
+    s.start(`Installing ${tool.name}...`);
+
+    switch (tool.method) {
+      case "formula":
+        success = installFormula(tool.package);
+        break;
+      case "cask":
+        success = installCask(tool.package);
+        break;
+      case "npm":
+        success = installNpmGlobal(tool.package);
+        break;
+      case "shell":
+        success = runLive(tool.package);
+        break;
+    }
+
+    if (success) {
+      s.stop(`${pc.green("✓")} ${tool.name} installed`);
+    } else {
+      s.stop(`${pc.red("✗")} ${tool.name} failed`);
+    }
   }
 
   if (success) {
-    s.stop(`${pc.green("✓")} ${tool.name} installed`);
     recordInstalled(tool.name);
   } else {
-    s.stop(`${pc.red("✗")} ${tool.name} failed`);
     recordFailed(tool.name);
   }
 
@@ -307,6 +320,28 @@ async function main(): Promise<void> {
   }
 
   if (!opts.dryRun && !ensureBrew()) bail("Failed to install Homebrew.");
+
+  // Git identity
+  let gitName: string | undefined;
+  let gitEmail: string | undefined;
+
+  if (!nonInteractive) {
+    const nameInput = await text({
+      message: "Git user name",
+      placeholder: "Your Name",
+    });
+    handleCancel(nameInput);
+    gitName = (nameInput as string) || undefined;
+
+    const emailInput = await text({
+      message: "Git email (used for commits & SSH key)",
+      placeholder: "you@example.com",
+    });
+    handleCancel(emailInput);
+    gitEmail = (emailInput as string) || undefined;
+  }
+
+  const allCategories = buildCategories(gitEmail, gitName);
 
   // Preset selection
   let selectedPreset: Preset;
