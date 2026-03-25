@@ -1,0 +1,42 @@
+{
+  "name": "omc-mac-setup",
+  "version": "1.0.0",
+  "description": "Interactive macOS developer environment setup for React Native developers",
+  "type": "module",
+  "bin": {
+    "omc-mac-setup": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "macos",
+    "setup",
+    "developer",
+    "react-native",
+    "homebrew",
+    "dotfiles"
+  ],
+  "author": "Oguzhan Cakmak <oguzhanmc@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@clack/prompts": "^0.9.1",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsup": "^8.3.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

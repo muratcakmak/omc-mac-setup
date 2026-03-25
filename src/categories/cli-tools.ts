@@ -1,0 +1,117 @@
+import type { Category } from "../types.js";
+
+// Modern CLI tools — Rust-powered replacements for classic Unix tools.
+// Rejected: z (→ zoxide), thefuck (slow), tree (→ eza --tree),
+//   wget (curl built-in), trash (unused), git-extras (gh covers it)
+export const cliTools: Category = {
+  id: "cli-tools",
+  name: "CLI Tools",
+  description: "Modern command-line utilities",
+  tools: [
+    {
+      name: "eza",
+      description: "Modern ls replacement with colors, icons, tree view",
+      package: "eza",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "bat",
+      description: "cat with syntax highlighting and git integration",
+      package: "bat",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "fd",
+      description: "Fast find replacement",
+      package: "fd",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "ripgrep",
+      description: "Blazing fast grep replacement",
+      package: "ripgrep",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "fzf",
+      description: "Fuzzy finder for files, history, and more",
+      package: "fzf",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "jq",
+      description: "JSON processor for the command line",
+      package: "jq",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "gh",
+      description: "GitHub CLI — PRs, issues, actions from terminal",
+      package: "gh",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "delta",
+      description: "Beautiful git diffs with syntax highlighting",
+      package: "git-delta",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "lazygit",
+      description: "Terminal UI for git — stage, commit, rebase visually",
+      package: "lazygit",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "lazydocker",
+      description: "Terminal UI for Docker containers and images",
+      package: "lazydocker",
+      method: "formula",
+      level: "optional",
+    },
+    {
+      name: "zoxide",
+      description: "Smarter cd — learns your most-used directories",
+      package: "zoxide",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "tldr",
+      description: "Simplified man pages with practical examples",
+      package: "tldr",
+      method: "formula",
+      level: "recommended",
+    },
+    {
+      name: "direnv",
+      description: "Per-directory environment variables",
+      package: "direnv",
+      method: "formula",
+      level: "optional",
+    },
+    {
+      name: "atuin",
+      description: "Magical shell history search with sync",
+      package: "atuin",
+      method: "formula",
+      level: "optional",
+    },
+    {
+      name: "httpie",
+      description: "Modern HTTP client for the terminal",
+      package: "httpie",
+      method: "formula",
+      level: "optional",
+    },
+  ],
+};
